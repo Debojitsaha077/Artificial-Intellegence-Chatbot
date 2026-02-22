@@ -1,0 +1,237 @@
+================================================================================
+                    AI CHATBOT SYSTEM ARCHITECTURE
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                          USER INTERFACE LAYER                                │
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────┐    │
+│  │                    ChatbotApplication (GUI)                        │    │
+│  │  - Swing-based interface                                           │    │
+│  │  - Real-time message display                                       │    │
+│  │  - User input handling                                             │    │
+│  │  - Status indicators                                               │    │
+│  └─────────────────────────┬──────────────────────────────────────────┘    │
+│                             │                                                │
+└─────────────────────────────┼────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                         PROCESSING LAYER                                     │
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────┐    │
+│  │                      ChatbotEngine                                 │    │
+│  │  - Coordinates all components                                      │    │
+│  │  - Processes user input                                            │    │
+│  │  - Generates responses                                             │    │
+│  │  - Manages conversation flow                                       │    │
+│  └────┬────────┬────────┬────────┬─────────────────────────────────────┘   │
+│       │        │        │        │                                          │
+│       ▼        ▼        ▼        ▼                                          │
+│  ┌─────┐  ┌─────┐  ┌─────┐  ┌─────┐                                       │
+│  │ NLP │  │ ML  │  │ KB  │  │ CTX │                                       │
+│  └─────┘  └─────┘  └─────┘  └─────┘                                       │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+       │          │          │          │
+       │          │          │          │
+       ▼          ▼          ▼          ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                        INTELLIGENCE LAYER                                    │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────┐      │
+│  │  NLPProcessor                                                     │      │
+│  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │      │
+│  │  • Text Preprocessing (lowercase, cleanup)                       │      │
+│  │  • Intent Recognition (GREETING, HELP, QUESTION, etc.)          │      │
+│  │  • Entity Extraction (names, numbers, dates)                    │      │
+│  │  • Stop Words Removal                                            │      │
+│  │  • Stemming                                                       │      │
+│  └──────────────────────────────────────────────────────────────────┘      │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────┐      │
+│  │  MachineLearningEngine                                            │      │
+│  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │      │
+│  │  • Pattern Recognition (learns from conversations)               │      │
+│  │  • Feature Extraction (analyzes text features)                   │      │
+│  │  • Similarity Matching (Jaccard similarity)                      │      │
+│  │  • Confidence Scoring (determines response quality)              │      │
+│  │  • Adaptive Learning (improves over time)                        │      │
+│  │  • Response Generation (creates intelligent answers)             │      │
+│  └──────────────────────────────────────────────────────────────────┘      │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────┐      │
+│  │  KnowledgeBase                                                    │      │
+│  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │      │
+│  │  • FAQ Database (20+ pre-loaded Q&A pairs)                       │      │
+│  │  • Rule Engine (calculation, pattern matching)                   │      │
+│  │  • Category Detection (Tech, Science, Health, etc.)              │      │
+│  │  • Fuzzy Matching (finds similar questions)                      │      │
+│  │  • Fallback Responses (handles unknowns gracefully)              │      │
+│  └──────────────────────────────────────────────────────────────────┘      │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────┐      │
+│  │  ConversationContext                                              │      │
+│  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │      │
+│  │  • Conversation History (stores past messages)                   │      │
+│  │  • User Profile (tracks user preferences)                        │      │
+│  │  • Topic Tracking (monitors discussed subjects)                  │      │
+│  │  • Personalization (customizes responses)                        │      │
+│  │  • Name Recognition (remembers user's name)                      │      │
+│  └──────────────────────────────────────────────────────────────────┘      │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                          DATA FLOW DIAGRAM
+================================================================================
+
+User Input
+    │
+    ▼
+┌────────────────────┐
+│  GUI Interface     │  "Hello, what is AI?"
+└────────┬───────────┘
+         │
+         ▼
+┌────────────────────┐
+│  ChatbotEngine     │  Receives input
+└────────┬───────────┘
+         │
+         ├──────────────┐
+         │              │
+         ▼              ▼
+┌──────────────┐  ┌────────────────┐
+│ NLPProcessor │  │ Context Store  │
+│              │  │                │
+│ • Preprocess │  │ • Save message │
+│ • Extract    │  │ • Track topics │
+│   intent     │  │                │
+└──────┬───────┘  └────────────────┘
+       │
+       │ Intent: GREETING
+       │ Confidence: 0.85
+       │
+       ▼
+┌────────────────────┐
+│  ML Engine         │
+│                    │
+│ • Find patterns    │
+│ • Calculate        │
+│   similarity       │
+│ • Generate         │
+│   response         │
+└────────┬───────────┘
+         │
+         │ Confidence > 0.7?
+         │
+    ┌────┴────┐
+    │         │
+    NO       YES
+    │         │
+    ▼         ▼
+┌──────┐   ┌────────────┐
+│ KB   │   │ ML Response│
+│ Rule │   │ "Hi there!" │
+└──────┘   └─────┬──────┘
+    │            │
+    └────┬───────┘
+         │
+         ▼
+┌────────────────────┐
+│  Context           │
+│  Personalization   │
+│                    │
+│ • Add name if known│
+│ • Add suggestions  │
+└────────┬───────────┘
+         │
+         ▼
+┌────────────────────┐
+│  GUI Display       │  "Hi there! How can I help?"
+└────────────────────┘
+         │
+         ▼
+    User sees response
+
+================================================================================
+                        COMPONENT INTERACTIONS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                                                                      │
+│  USER                                                                │
+│    ↕ (types message / sees response)                                │
+│  GUI                                                                 │
+│    ↕ (sends input / receives output)                                │
+│  ChatbotEngine ←→ ConversationContext (maintains state)             │
+│    ↕                                                                 │
+│    ├─→ NLPProcessor (understands input)                             │
+│    │    └─→ Intent & Entities                                       │
+│    │                                                                 │
+│    ├─→ MachineLearningEngine (intelligent response)                 │
+│    │    ├─→ Pattern Matching                                        │
+│    │    ├─→ Feature Extraction                                      │
+│    │    └─→ Response Generation                                     │
+│    │                                                                 │
+│    └─→ KnowledgeBase (rule-based response)                          │
+│         ├─→ FAQ Matching                                            │
+│         ├─→ Rule Engine                                             │
+│         └─→ Category Detection                                      │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                         TRAINING PROCESS
+================================================================================
+
+Initial Training:
+┌────────────────┐    ┌──────────────────┐    ┌──────────────────┐
+│ FAQ Database   │───→│ Extract Features │───→│ Store Patterns   │
+│ 20+ Q&A pairs  │    │ Calculate Scores │    │ in ML Engine     │
+└────────────────┘    └──────────────────┘    └──────────────────┘
+
+Runtime Learning:
+┌────────────────┐    ┌──────────────────┐    ┌──────────────────┐
+│ User Input     │───→│ Process Response │───→│ Update Patterns  │
+│                │    │ Track Success    │    │ Improve Model    │
+└────────────────┘    └──────────────────┘    └──────────────────┘
+
+================================================================================
+                        KEY FEATURES SUMMARY
+================================================================================
+
+NLP Features:
+  ✓ Text preprocessing and normalization
+  ✓ Intent classification (10+ intents)
+  ✓ Entity recognition
+  ✓ Context understanding
+
+ML Features:
+  ✓ Pattern-based learning
+  ✓ Similarity matching (Jaccard algorithm)
+  ✓ Confidence scoring
+  ✓ Adaptive improvement
+
+Knowledge Base:
+  ✓ 20+ pre-loaded FAQs
+  ✓ 5 topic categories
+  ✓ Rule-based calculations
+  ✓ Fuzzy matching
+
+Context Management:
+  ✓ Conversation history (50 messages)
+  ✓ User profile tracking
+  ✓ Topic frequency analysis
+  ✓ Personalized responses
+
+GUI Features:
+  ✓ Professional design
+  ✓ Real-time updates
+  ✓ Timestamp display
+  ✓ Status indicators
+
+================================================================================

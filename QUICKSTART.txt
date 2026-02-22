@@ -1,0 +1,149 @@
+================================================================================
+                    AI CHATBOT - QUICK START GUIDE
+================================================================================
+
+WHERE TO TYPE YOUR MESSAGES:
+----------------------------
+
+The chatbot window has 3 main sections:
+
+┌─────────────────────────────────────────────────────────────────┐
+│  AI Chatbot Assistant                            [_] [□] [X]    │  ← Header (Blue)
+│  Powered by NLP & Machine Learning                               │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  🤖 Bot [05:24]                                                  │
+│  Hello! I'm your AI Assistant. I can help you with various      │
+│  questions and tasks. How can I assist you today?               │
+│                                                                  │  ← Chat Area
+│                                                                  │     (White background)
+│  [This is where the conversation appears]                       │
+│                                                                  │
+│                                                                  │
+├─────────────────────────────────────────────────────────────────┤
+│  ┌─────────────────────────────────────────────┐  ┌─────────┐  │
+│  │ Type your message here...                   │  │ Send ➤  │  │  ← Input Area
+│  └─────────────────────────────────────────────┘  └─────────┘  │     (THIS IS WHERE YOU TYPE!)
+├─────────────────────────────────────────────────────────────────┤
+│  Ready                                                           │  ← Status Bar
+└─────────────────────────────────────────────────────────────────┘
+
+HOW TO USE:
+-----------
+
+1. FIND THE INPUT BOX:
+   - Look at the BOTTOM of the window
+   - You'll see a white text box that says "Type your message here..."
+   - This is where you type your messages!
+
+2. TYPE YOUR MESSAGE:
+   - Click in the text box at the bottom
+   - The placeholder text will disappear
+   - Type your question or message
+
+3. SEND YOUR MESSAGE:
+   - Press ENTER on your keyboard, OR
+   - Click the blue "Send ➤" button
+
+4. VIEW THE RESPONSE:
+   - The bot's response will appear in the chat area above
+   - Your messages are marked with 👤
+   - Bot messages are marked with 🤖
+
+TROUBLESHOOTING:
+----------------
+
+Q: I can't see the input box!
+A: The window might be too small. Try:
+   - Maximizing the window
+   - Resizing it larger
+   - The updated version is now 900x700 pixels
+
+Q: The text box shows gray text
+A: That's normal! The gray text "Type your message here..." is a placeholder
+   - Just click in the box and start typing
+   - The placeholder will disappear
+
+Q: Nothing happens when I type
+A: Make sure you:
+   - Click inside the text box first
+   - Press ENTER or click "Send ➤" after typing
+   - Check that you typed actual text (not just spaces)
+
+Q: The window is cut off
+A: Close and restart the application with the updated files
+
+EXAMPLE CONVERSATION:
+---------------------
+
+Step 1: Click in the input box at the bottom
+Step 2: Type: "Hello"
+Step 3: Press ENTER
+
+Result:
+┌─────────────────────────────────────────────────────────────────┐
+│  👤 You [05:25]                                                  │
+│  Hello                                                           │
+│                                                                  │
+│  🤖 Bot [05:25]                                                  │
+│  Hi there! What can I do for you?                               │
+└─────────────────────────────────────────────────────────────────┘
+
+Step 4: Type: "What is machine learning?"
+Step 5: Press ENTER
+
+Result:
+┌─────────────────────────────────────────────────────────────────┐
+│  👤 You [05:26]                                                  │
+│  What is machine learning?                                      │
+│                                                                  │
+│  🤖 Bot [05:26]                                                  │
+│  Machine Learning is a subset of AI that enables systems to     │
+│  learn and improve from experience without being explicitly     │
+│  programmed. It focuses on developing algorithms that can       │
+│  analyze data and make predictions.                             │
+└─────────────────────────────────────────────────────────────────┘
+
+TIPS FOR BEST EXPERIENCE:
+--------------------------
+
+✓ Make the window larger for better visibility
+✓ The input box is ALWAYS at the bottom of the window
+✓ You can scroll up to see previous messages
+✓ Try asking questions like:
+  - "What is AI?"
+  - "How are you?"
+  - "What can you do?"
+  - "10 + 5" (it can do math!)
+  - "Tell me about Java"
+
+UPDATED FEATURES:
+-----------------
+
+The new version includes:
+✓ Larger default window (900x700)
+✓ More visible input box with border
+✓ Placeholder text that disappears when you click
+✓ Hover effect on Send button
+✓ Minimum window size to prevent cutting off
+
+HOW TO RUN THE UPDATED VERSION:
+--------------------------------
+
+1. Close the current chatbot window if it's open
+2. Recompile the code:
+   javac ChatbotApplication.java
+
+3. Run the chatbot again:
+   java ChatbotApplication
+
+4. The new window will be larger and the input area will be more visible!
+
+================================================================================
+
+Need more help? Check:
+- README.md for full documentation
+- INSTRUCTIONS.txt for detailed setup
+- ARCHITECTURE.txt for system design
+
+================================================================================
